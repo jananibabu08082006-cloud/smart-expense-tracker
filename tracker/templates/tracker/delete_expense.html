@@ -1,0 +1,14 @@
+{% extends 'tracker/base.html' %}
+{% block content %}
+
+<div class="card p-4 mt-3 shadow" style="max-width: 500px; margin: auto;">
+    <h2 class="mb-3 text-danger">🗑️ Delete Expense</h2>
+    <p>Are you sure you want to delete <strong>"{{ expense.description }}"</strong> (₹{{ expense.amount }})?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

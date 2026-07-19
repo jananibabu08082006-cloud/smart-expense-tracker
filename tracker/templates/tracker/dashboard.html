@@ -1,0 +1,63 @@
+{% extends 'tracker/base.html' %}
+{% block content %}
+
+<div class="card p-4 mt-3 shadow">
+    <h2 class="mb-3">📊 Your Expense Dashboard</h2>
+    <a href="{% url 'add_expense' %}" class="btn btn-success mb-3">+ Add New Expense</a>
+    <a href="{% url 'export_csv' %}" class="btn btn-outline-dark mb-3">⬇ Download CSV</a>
+
+    <div class="mb-3">
+        <a href="?filter=all" class="btn btn-sm btn-outline-primary">All</a>
+        <a href="?filter=today" class="btn btn-sm btn-outline-primary">Today</a>
+        <a href="?filter=week" class="btn btn-sm btn-outline-primary">This Week</a>
+        <a href="?filter=month" class="btn btn-sm btn-outline-primary">This Month</a>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+    <th>Description</th>
+    <th>Amount</th>
+    <th>Category</th>
+    <th>Date</th>
+    <th>Actions</th>
+</tr>
+        </thead>
+        <tbody>
+            {% for expense in expenses %}
+<tr>
+    <td>{{ expense.description }}</td>
+    <td>₹{{ expense.amount }}</td>
+    <td><span class="badge bg-info text-dark">{{ expense.category }}</span></td>
+    <td>{{ expense.date }}</td>
+    <td>
+        <a href="{% url 'edit_expense' expense.id %}" class="btn btn-sm btn-warning">Edit</a>
+        <a href="{% url 'delete_expense' expense.id %}" class="btn btn-sm btn-danger">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+        </tbody>
+    </table>
+
+    <h4 class="mt-4">Category-wise Spending</h4>
+    <div style="max-width: 400px;">
+        <canvas id="categoryChart"></canvas>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+    const ctx = document.getElementById('categoryChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: {{ chart_labels|safe }},
+            datasets: [{
+                data: {{ chart_data|safe }},
+                backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40']
+            }]
+        }
+    });
+</script>
+
+{% endblock %}
